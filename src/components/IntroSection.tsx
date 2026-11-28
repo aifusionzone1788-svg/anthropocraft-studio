@@ -9,13 +9,15 @@ import { motion } from 'motion/react';
 export const IntroSection: React.FC = () => {
   const { studioConfig, artworks, setActivePage } = useStudio();
 
-  // Signature featured piece (excluding avatar-paragraph and architecture-21 from front page per user preference)
+  // Signature featured piece (excluding avatar-paragraph, architecture-21, and gallery-only additions from front page)
   const featuredArt = artworks.find(
     (art) =>
       art.id !== 'art-vtuber-avatar-paragraph' &&
       art.id !== 'art-vtuber-architecture-21' &&
+      art.id !== 'art-anthro-owl-expressions-26' &&
       !art.imageUrl.includes('your-paragraph-text') &&
-      !art.imageUrl.includes('anthropocraftstudio-21')
+      !art.imageUrl.includes('anthropocraftstudio-21') &&
+      !art.imageUrl.includes('49ae08e06690c510e0918cc5')
   ) || artworks[0];
 
   return (

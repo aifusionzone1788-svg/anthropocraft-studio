@@ -54,6 +54,14 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
   };
 
   const handleImageError = () => {
+    if (imgSrc.includes('49ae08e06690c510e0918cc5-anthropocraftstudio-26')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/49ae08e06690c510e0918cc5-anthropocraftstudio-26.avif');
+      } else {
+        setHasError(true);
+      }
+      return;
+    }
     const match = imgSrc.match(/(anthropo[c]?raftstudio(?:-\d+(?:-\d+)*)?)/);
     if (match) {
       if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {

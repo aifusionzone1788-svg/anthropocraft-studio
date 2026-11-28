@@ -1,6 +1,6 @@
 import { Milestone, RateTier, StudioConfig, Artwork } from '../types';
 
-export const INITIAL_DATA_VERSION = "anthrocraft_v_vtuber_22_video_live2d_2026";
+export const INITIAL_DATA_VERSION = "anthrocraft_v_owl_portraits_26_2026";
 
 export const INITIAL_CONTACTS: StudioConfig['socials'] = {
   "discord": "anthropocraft_studio",
@@ -139,6 +139,18 @@ export const INITIAL_ARTWORKS: Artwork[] = [
     description: "Multi-axis Live2D anthropomorphic VTuber avatar motion demo displaying wide rotational angles, physics-driven secondary motion, dynamic mouth phonemes, and expressive lighting.",
     aspectRatio: "wide",
     createdAt: 1788646600000,
+    isUserUploaded: true,
+  },
+  {
+    id: "art-anthro-owl-expressions-26",
+    title: "RUSSET OWL // EXPRESSION & SHIFT STUDY",
+    category: "PORTRAITS",
+    imageUrl: "https://user30093.na.imgto.link/public/20261128/49ae08e06690c510e0918cc5-anthropocraftstudio-26.avif",
+    year: "2026",
+    medium: "Character Expression & Portrait Sheet / 300 DPI",
+    description: "Expressive multi-headshot character study featuring a russet-copper horned owl across seven distinct moods and shifting avian-to-humanoid forms, complete with cream facial disc, terracotta cheek markings, braided plumage hair, and olive-green eyes.",
+    aspectRatio: "portrait",
+    createdAt: 1788646380000,
     isUserUploaded: true,
   },
   {

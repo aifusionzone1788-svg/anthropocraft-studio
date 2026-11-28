@@ -66,6 +66,14 @@ export const LightboxModal: React.FC = () => {
   };
 
   const handleImageError = () => {
+    if (imgSrc.includes('49ae08e06690c510e0918cc5-anthropocraftstudio-26')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/49ae08e06690c510e0918cc5-anthropocraftstudio-26.avif');
+      } else {
+        setImgError(true);
+      }
+      return;
+    }
     const match = imgSrc.match(/(anthropo[c]?raftstudio(?:-\d+(?:-\d+)*)?)/);
     if (match && !imgSrc.includes('.webp')) {
       setImgSrc(`/artworks/${match[1]}.webp`);
