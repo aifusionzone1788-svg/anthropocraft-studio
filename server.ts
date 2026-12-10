@@ -60,7 +60,6 @@ function generateInitialDataTs(data: {
   const contacts = data.studioConfig?.socials || {
     discord: 'anthrocraft.studio',
     twitter: 'https://twitter.com/anthrocraft',
-    instagram: 'https://instagram.com/anthrocraft.studio',
     artstation: 'https://artstation.com/anthrocraft',
     email: 'contact@anthrocraft.studio',
   };

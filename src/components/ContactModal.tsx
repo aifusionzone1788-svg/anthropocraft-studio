@@ -7,7 +7,6 @@ import {
   Copy,
   Check,
   Mail,
-  Instagram,
   Twitter,
   MessageSquare,
   ArrowUpRight,
@@ -32,7 +31,6 @@ export const ContactModal: React.FC = () => {
 
   // Owner Mode Edit State
   const [isEditing, setIsEditing] = useState(false);
-  const [formInstagram, setFormInstagram] = useState(studioConfig.socials.instagram);
   const [formTwitter, setFormTwitter] = useState(studioConfig.socials.twitter);
   const [formDiscord, setFormDiscord] = useState(studioConfig.socials.discord);
   const [formEmail, setFormEmail] = useState(studioConfig.socials.email);
@@ -41,7 +39,6 @@ export const ContactModal: React.FC = () => {
   // Synchronize local form fields when studioConfig changes or modal opens
   useEffect(() => {
     if (isContactModalOpen) {
-      setFormInstagram(studioConfig.socials.instagram);
       setFormTwitter(studioConfig.socials.twitter);
       setFormDiscord(studioConfig.socials.discord);
       setFormEmail(studioConfig.socials.email);
@@ -64,10 +61,6 @@ export const ContactModal: React.FC = () => {
   const cleanHandle = (urlOrHandle: string, platform: string) => {
     if (!urlOrHandle) return '';
     const trimmed = urlOrHandle.trim();
-    if (platform === 'instagram') {
-      const match = trimmed.match(/(?:instagram\.com\/)([^/?#]+)/i);
-      return match ? `@${match[1]}` : trimmed.startsWith('@') ? trimmed : `@${trimmed}`;
-    }
     if (platform === 'twitter') {
       const match = trimmed.match(/(?:twitter\.com|x\.com)\/([^/?#]+)/i);
       return match ? `@${match[1]}` : trimmed.startsWith('@') ? trimmed : `@${trimmed}`;
@@ -75,7 +68,7 @@ export const ContactModal: React.FC = () => {
     return trimmed;
   };
 
-  const getHref = (urlOrHandle: string, platform: 'instagram' | 'twitter' | 'discord' | 'email') => {
+  const getHref = (urlOrHandle: string, platform: 'twitter' | 'discord' | 'email') => {
     if (!urlOrHandle) return undefined;
     const trimmed = urlOrHandle.trim();
     if (platform === 'email') {
@@ -93,9 +86,6 @@ export const ContactModal: React.FC = () => {
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       return trimmed;
     }
-    if (platform === 'instagram') {
-      return `https://instagram.com/${trimmed.replace(/^@/, '')}`;
-    }
     if (platform === 'twitter') {
       return `https://x.com/${trimmed.replace(/^@/, '')}`;
     }
@@ -105,7 +95,6 @@ export const ContactModal: React.FC = () => {
   const handleSaveSocials = (e: React.FormEvent) => {
     e.preventDefault();
     updateSocials({
-      instagram: formInstagram.trim(),
       twitter: formTwitter.trim(),
       discord: formDiscord.trim(),
       email: formEmail.trim(),
@@ -119,7 +108,6 @@ export const ContactModal: React.FC = () => {
 
   const handleResetToDefaults = () => {
     if (window.confirm('Reset all social links and contact handles to studio defaults?')) {
-      setFormInstagram(INITIAL_STUDIO_CONFIG.socials.instagram);
       setFormTwitter(INITIAL_STUDIO_CONFIG.socials.twitter);
       setFormDiscord(INITIAL_STUDIO_CONFIG.socials.discord);
       setFormEmail(INITIAL_STUDIO_CONFIG.socials.email);
@@ -127,18 +115,6 @@ export const ContactModal: React.FC = () => {
   };
 
   const socialsList = [
-    {
-      id: 'instagram',
-      name: 'INSTAGRAM',
-      handle: cleanHandle(studioConfig.socials.instagram, 'instagram'),
-      value: studioConfig.socials.instagram,
-      href: getHref(studioConfig.socials.instagram, 'instagram'),
-      icon: Instagram,
-      description: 'DMs open for commission inquiries, WIPs, and custom quotes',
-      actionType: 'link',
-      copyValue: cleanHandle(studioConfig.socials.instagram, 'instagram'),
-      tag: 'DIRECT DM & PORTFOLIO',
-    },
     {
       id: 'twitter',
       name: 'TWITTER / X',
@@ -280,27 +256,6 @@ export const ContactModal: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Instagram */}
-                <div className="border border-zinc-800 bg-[#050505] p-4 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <label className="flex items-center gap-2 text-xs font-display font-bold tracking-wider text-[#F5F5F5] uppercase">
-                      <Instagram className="w-4 h-4 text-[#C5A059]" />
-                      <span>INSTAGRAM</span>
-                    </label>
-                    <span className="text-[9px] font-mono text-zinc-500 uppercase">HANDLE OR URL</span>
-                  </div>
-                  <input
-                    type="text"
-                    value={formInstagram}
-                    onChange={(e) => setFormInstagram(e.target.value)}
-                    placeholder="Anthropocraft_Studio or https://instagram.com/..."
-                    className="w-full bg-[#0c0c0e] border border-zinc-700 px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#C5A059] focus:outline-none font-mono"
-                  />
-                  <div className="text-[10px] font-mono text-zinc-400 flex items-center justify-between">
-                    <span>Preview: {cleanHandle(formInstagram, 'instagram') || 'None'}</span>
-                  </div>
-                </div>
-
                 {/* Twitter / X */}
                 <div className="border border-zinc-800 bg-[#050505] p-4 space-y-2">
                   <div className="flex items-center justify-between">
@@ -344,7 +299,7 @@ export const ContactModal: React.FC = () => {
                 </div>
 
                 {/* Atelier Email */}
-                <div className="border border-zinc-800 bg-[#050505] p-4 space-y-2">
+                <div className="border border-zinc-800 bg-[#050505] p-4 space-y-2 sm:col-span-2">
                   <div className="flex items-center justify-between">
                     <label className="flex items-center gap-2 text-xs font-display font-bold tracking-wider text-[#F5F5F5] uppercase">
                       <Mail className="w-4 h-4 text-[#C5A059]" />
@@ -380,7 +335,6 @@ export const ContactModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      setFormInstagram(studioConfig.socials.instagram);
                       setFormTwitter(studioConfig.socials.twitter);
                       setFormDiscord(studioConfig.socials.discord);
                       setFormEmail(studioConfig.socials.email);
@@ -411,7 +365,9 @@ export const ContactModal: React.FC = () => {
                   return (
                     <div
                       key={social.id}
-                      className="group relative border border-white/10 bg-[#050505] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:border-[#C5A059]/70 hover:bg-[#070709]"
+                      className={`group relative border border-white/10 bg-[#050505] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:border-[#C5A059]/70 hover:bg-[#070709] ${
+                        social.id === 'email' ? 'sm:col-span-2' : ''
+                      }`}
                     >
                       <div>
                         {/* Top platform bar */}

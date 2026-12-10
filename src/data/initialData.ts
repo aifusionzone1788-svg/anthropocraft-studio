@@ -1,11 +1,10 @@
 import { Milestone, RateTier, StudioConfig, Artwork } from '../types';
 
-export const INITIAL_DATA_VERSION = "anthrocraft_v_owl_portraits_26_2026";
+export const INITIAL_DATA_VERSION = "anthrocraft_v_remove_instagram_2026";
 
 export const INITIAL_CONTACTS: StudioConfig['socials'] = {
   "discord": "anthropocraft_studio",
   "twitter": "https://x.com/Anthropocraft12",
-  "instagram": "https://instagram.com/Anthropocraft_Studio",
   "artstation": "https://artstation.com/anthrocraft",
   "email": "anthropocraftstudio@gmail.com"
 };

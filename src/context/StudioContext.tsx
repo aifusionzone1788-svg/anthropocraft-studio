@@ -336,7 +336,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         };
         if (!mergedConfig.socials.discord) mergedConfig.socials.discord = INITIAL_STUDIO_CONFIG.socials.discord;
         if (!mergedConfig.socials.twitter) mergedConfig.socials.twitter = INITIAL_STUDIO_CONFIG.socials.twitter;
-        if (!mergedConfig.socials.instagram) mergedConfig.socials.instagram = INITIAL_STUDIO_CONFIG.socials.instagram;
         if (!mergedConfig.socials.email) mergedConfig.socials.email = INITIAL_STUDIO_CONFIG.socials.email;
 
         syncConfigToStorage(mergedConfig);

@@ -61,7 +61,6 @@ export interface StudioConfig {
   socials: {
     discord: string;
     twitter: string;
-    instagram: string;
     artstation: string;
     email: string;
   };

@@ -1,6 +1,6 @@
 {
-  "version": "anthrocraft_v_owl_portraits_26_2026",
-  "updatedAt": "2026-11-28T00:59:00.000Z",
+  "version": "anthrocraft_v_remove_instagram_2026",
+  "updatedAt": "2026-12-10T21:38:00.000Z",
   "rateTiers": [
     {
       "id": "vtuber-model",
@@ -130,7 +130,6 @@
     "socials": {
       "discord": "anthropocraft_studio",
       "twitter": "https://x.com/Anthropocraft12",
-      "instagram": "https://instagram.com/Anthropocraft_Studio",
       "artstation": "https://artstation.com/anthrocraft",
       "email": "anthropocraftstudio@gmail.com"
     }
