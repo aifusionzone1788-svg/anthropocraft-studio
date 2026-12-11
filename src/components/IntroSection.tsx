@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStudio } from '../context/StudioContext';
 import { StarSparkle, CornerCrosshairs } from './DecorativeElements';
+import { StudioLogo } from './StudioLogo';
 import { ArtworkCard } from './ArtworkCard';
 import { ArrowRight } from 'lucide-react';
 import { HeadingReveal, FadeUp } from './ScrollReveal';
@@ -120,13 +121,10 @@ export const IntroSection: React.FC = () => {
                 </div>
               ) : (
                 <div className="py-12 px-6 text-center flex flex-col items-center justify-center space-y-4 min-h-[360px]">
-                  <div className="relative w-20 h-20 rounded-full border border-[#C5A059]/30 bg-[#050505] flex items-center justify-center p-2 shadow-[0_0_25px_rgba(197,160,89,0.15)]">
-                    <img
-                      src="https://i.postimg.cc/FKsNFtnZ/Chat-GPT-Image-Sep-4-2026-02-37-33-PM.png"
-                      alt="AnthroCraft Studio Emblem"
-                      className="w-full h-full object-contain rounded-full"
-                    />
-                  </div>
+                  <StudioLogo
+                    className="w-20 h-20 rounded-xs shadow-[0_0_25px_rgba(197,160,89,0.15)]"
+                    alt="AnthroCraft Studio Emblem"
+                  />
                   <div className="space-y-1">
                     <div className="text-[10px] font-mono tracking-[0.25em] text-[#C5A059] uppercase">
                       ATELIER ARCHIVE INITIALIZED

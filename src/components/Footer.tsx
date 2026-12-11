@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { StarSparkle } from './DecorativeElements';
+import { StudioLogo } from './StudioLogo';
 
 export const Footer: React.FC = () => {
   const { setActivePage, studioConfig, openContactModal, openAuthModal } = useStudio();
@@ -38,16 +39,18 @@ export const Footer: React.FC = () => {
       <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/5">
           {/* Brand Col */}
-          <div className="space-y-2 max-w-sm">
-            <div className="flex items-center gap-2">
-              <StarSparkle size="xs" variant="gold" />
-              <span className="font-display text-sm font-black tracking-[0.2em] text-[#F5F5F5] uppercase">
-                {studioConfig.brandName} {studioConfig.brandSub}
-              </span>
+          <div className="flex items-start gap-3.5 max-w-sm">
+            <StudioLogo className="w-11 h-11 rounded-xs shadow-[0_0_15px_rgba(197,160,89,0.15)]" />
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="font-display text-sm font-black tracking-[0.2em] text-[#F5F5F5] uppercase">
+                  {studioConfig.brandName} {studioConfig.brandSub}
+                </span>
+              </div>
+              <p className="text-xs text-zinc-400 font-light leading-relaxed">
+                {studioConfig.tagline}
+              </p>
             </div>
-            <p className="text-xs text-zinc-400 font-light leading-relaxed">
-              {studioConfig.tagline}
-            </p>
           </div>
 
           {/* Quick Links */}

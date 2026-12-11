@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStudio } from '../context/StudioContext';
 import { StarSparkle, CornerCrosshairs } from './DecorativeElements';
+import { StudioLogo } from './StudioLogo';
 import { ArtworkCard } from './ArtworkCard';
 import { HeadingReveal, FadeUp } from './ScrollReveal';
 import { motion } from 'motion/react';
@@ -118,13 +119,10 @@ export const AboutSection: React.FC = () => {
                 </OrganicBreathing>
               ) : (
                 <div className="py-12 px-6 text-center flex flex-col items-center justify-center space-y-4 min-h-[320px]">
-                  <div className="w-16 h-16 rounded-full border border-[#C5A059]/30 bg-[#050505] flex items-center justify-center p-2 shadow-[0_0_20px_rgba(197,160,89,0.12)]">
-                    <img
-                      src="https://i.postimg.cc/FKsNFtnZ/Chat-GPT-Image-Sep-4-2026-02-37-33-PM.png"
-                      alt="AnthroCraft Emblem"
-                      className="w-full h-full object-contain rounded-full"
-                    />
-                  </div>
+                  <StudioLogo
+                    className="w-16 h-16 rounded-xs shadow-[0_0_20px_rgba(197,160,89,0.12)]"
+                    alt="AnthroCraft Emblem"
+                  />
                   <div className="space-y-1">
                     <div className="text-[10px] font-mono tracking-[0.25em] text-[#C5A059] uppercase">
                       STUDIO PHILOSOPHY & CRAFT

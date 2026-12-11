@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { PageType } from '../types';
-import { StarSparkle } from './DecorativeElements';
+import { StudioLogo } from './StudioLogo';
 import { Menu, X, MessageSquare, ShieldCheck } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -53,15 +53,15 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#050505]/95 backdrop-blur-md transition-all">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12">
         {/* Brand Logotype */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleSecretClick}
-            className="p-1 text-left cursor-pointer hover:opacity-80 transition-opacity"
+            className="text-left cursor-pointer hover:opacity-90 hover:scale-[1.03] transition-all"
             title="Studio Mark (Triple click for Owner Access)"
             aria-label="Studio Mark"
           >
-            <StarSparkle size="sm" variant="gold" />
+            <StudioLogo className="w-10 h-10 sm:w-11 sm:h-11 rounded-xs shadow-[0_0_15px_rgba(197,160,89,0.2)]" />
           </button>
           <button
             type="button"

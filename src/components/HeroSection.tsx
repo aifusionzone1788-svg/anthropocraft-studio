@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStudio } from '../context/StudioContext';
 import { StarSparkle } from './DecorativeElements';
+import { StudioLogo } from './StudioLogo';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { MagneticButton } from './MagneticButton';
 import { motion } from 'motion/react';
@@ -31,11 +32,11 @@ export const HeroSection: React.FC = () => {
 
       {/* Main Center Container */}
       <div className="relative z-10 mx-auto max-w-5xl w-full flex flex-col items-center">
-        {/* Subtle Decorative Star Accent */}
-        <div className="mb-6 flex items-center justify-center gap-3">
-          <div className="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-transparent to-[#C5A059]/60" />
-          <StarSparkle size="xs" variant="gold" />
-          <div className="h-[1px] w-8 sm:w-16 bg-gradient-to-l from-transparent to-[#C5A059]/60" />
+        {/* Studio Emblem Crest */}
+        <div className="mb-6 flex items-center justify-center gap-4">
+          <div className="h-[1px] w-10 sm:w-20 bg-gradient-to-r from-transparent to-[#C5A059]/60" />
+          <StudioLogo className="w-20 h-20 sm:w-24 sm:h-24 rounded-xs shadow-[0_0_30px_rgba(197,160,89,0.22)]" />
+          <div className="h-[1px] w-10 sm:w-20 bg-gradient-to-l from-transparent to-[#C5A059]/60" />
         </div>
 
         {/* High-Impact Brand Typography - Centered and fitted within frame */}
