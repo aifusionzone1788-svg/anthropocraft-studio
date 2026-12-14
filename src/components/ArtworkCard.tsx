@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Artwork } from '../types';
 import { useStudio } from '../context/StudioContext';
 import { CornerCrosshairs, StarSparkle } from './DecorativeElements';
-import { Maximize2, Trash2, AlertCircle, Play } from 'lucide-react';
+import { Maximize2, Trash2, AlertCircle, Play, Folder } from 'lucide-react';
 import { useTiltAnimation } from '../hooks/useTiltAnimation';
 
 interface ArtworkCardProps {
@@ -37,9 +37,13 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
     setHasError(false);
   }, [artwork.imageUrl, artwork.videoUrl]);
 
+  const folderItems = artwork.mediaItems && artwork.mediaItems.length > 1 ? artwork.mediaItems : null;
+
   const handleVideoError = () => {
     if (vidSrc.startsWith('http') && !vidSrc.includes('/artworks/')) {
-      if (vidSrc.includes('1794353075701') || vidSrc.includes('anthropocraftstudio-22')) {
+      if (vidSrc.includes('1797211051715')) {
+        setVidSrc('/artworks/anthropocraftstudio-vtuber-character-folder-video.mp4');
+      } else if (vidSrc.includes('1794353075701') || vidSrc.includes('anthropocraftstudio-22')) {
         setVidSrc('/artworks/anthropocraftstudio-22-video.mp4');
       } else if (vidSrc.includes('1790896353227')) {
         setVidSrc('/artworks/anthropocraftstudio-vtuber-rig-showcase-3.mp4');
@@ -54,6 +58,22 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
   };
 
   const handleImageError = () => {
+    if (imgSrc.includes('058472394cff9d429c59e769-anthropocraftstudio-2')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/058472394cff9d429c59e769-anthropocraftstudio-2.avif');
+      } else {
+        setHasError(true);
+      }
+      return;
+    }
+    if (imgSrc.includes('b9f921deb6a962e6da9fb1d5-anthropocraftstudio-1')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/b9f921deb6a962e6da9fb1d5-anthropocraftstudio-1.avif');
+      } else {
+        setHasError(true);
+      }
+      return;
+    }
     if (imgSrc.includes('49ae08e06690c510e0918cc5-anthropocraftstudio-26')) {
       if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
         setImgSrc('/artworks/49ae08e06690c510e0918cc5-anthropocraftstudio-26.avif');
@@ -170,11 +190,18 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
           {artwork.category}
         </span>
         <div className="flex items-center gap-1.5">
-          {isVideo && (
-            <span className="flex items-center gap-1 px-2 py-0.5 font-mono bg-[#C5A059]/20 border border-[#C5A059]/50 text-[#C5A059] text-[9px] font-bold tracking-wider">
-              <Play className="w-2.5 h-2.5 fill-[#C5A059]" />
-              <span>LIVE2D RIG</span>
+          {folderItems ? (
+            <span className="flex items-center gap-1 px-2 py-0.5 font-mono bg-[#C5A059]/25 border border-[#C5A059]/60 text-[#C5A059] text-[9px] font-bold tracking-wider">
+              <Folder className="w-2.5 h-2.5 fill-[#C5A059]/30" />
+              <span>FOLDER · {folderItems.length} FILES</span>
             </span>
+          ) : (
+            isVideo && (
+              <span className="flex items-center gap-1 px-2 py-0.5 font-mono bg-[#C5A059]/20 border border-[#C5A059]/50 text-[#C5A059] text-[9px] font-bold tracking-wider">
+                <Play className="w-2.5 h-2.5 fill-[#C5A059]" />
+                <span>LIVE2D RIG</span>
+              </span>
+            )
           )}
           {artwork.year && (
             <span className="px-2 py-0.5 font-mono bg-[#050505]/80 backdrop-blur-sm border border-white/10 text-zinc-400 text-[10px]">
@@ -198,19 +225,57 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
       {/* Hover Center Indicator */}
       <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
         <div className="flex items-center gap-2 px-4 py-2 bg-[#050505]/90 text-[#C5A059] border border-[#C5A059] text-xs font-display font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm">
-          {isVideo ? <Play className="h-4 w-4 fill-[#C5A059]" /> : <Maximize2 className="h-4 w-4" />}
-          <span>{isVideo ? 'WATCH LIVE2D ANIMATION' : 'VIEW FULL RESOLUTION'}</span>
+          {folderItems ? (
+            <>
+              <Folder className="h-4 w-4" />
+              <span>OPEN CHARACTER FOLDER ({folderItems.length})</span>
+            </>
+          ) : isVideo ? (
+            <>
+              <Play className="h-4 w-4 fill-[#C5A059]" />
+              <span>WATCH LIVE2D ANIMATION</span>
+            </>
+          ) : (
+            <>
+              <Maximize2 className="h-4 w-4" />
+              <span>VIEW FULL RESOLUTION</span>
+            </>
+          )}
         </div>
       </div>
 
       {/* Bottom Title & Medium Caption */}
       <div className="absolute bottom-0 inset-x-0 z-10 p-4">
+        {folderItems && (
+          <div className="mb-2 flex items-center gap-1.5">
+            {folderItems.map((item) => (
+              <div
+                key={item.id}
+                className="relative h-8 w-11 overflow-hidden border border-[#C5A059]/50 bg-black/80 shadow-md"
+              >
+                <img
+                  src={item.type === 'video' ? item.posterUrl || item.fallbackUrl || artwork.posterUrl : item.fallbackUrl || item.url}
+                  alt={item.label}
+                  className="h-full w-full object-cover opacity-90"
+                  loading="lazy"
+                />
+                {item.type === 'video' && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                    <Play className="w-2.5 h-2.5 text-[#C5A059] fill-[#C5A059]" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
         <h4 className="font-display text-sm sm:text-base font-bold tracking-wider text-[#F5F5F5] uppercase drop-shadow-md truncate">
           {artwork.title}
         </h4>
         <div className="flex items-center justify-between text-[11px] text-zinc-400 mt-0.5">
           <span className="tracking-wider text-zinc-300 truncate">{artwork.medium || 'Original Digital Art'}</span>
-          <span className="text-[10px] text-[#C5A059] tracking-widest font-mono shrink-0 ml-2">ARCHIVE</span>
+          <span className="text-[10px] text-[#C5A059] tracking-widest font-mono shrink-0 ml-2">
+            {folderItems ? 'CHARACTER FOLDER' : 'ARCHIVE'}
+          </span>
         </div>
       </div>
     </motion.div>

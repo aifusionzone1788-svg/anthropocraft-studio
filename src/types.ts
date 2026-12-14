@@ -10,6 +10,16 @@ export type GalleryCategory =
   | 'MASCOT DESIGN'
   | 'CUSTOM ARTWORK';
 
+export interface ArtworkMediaItem {
+  id: string;
+  label: string;
+  type: 'image' | 'video';
+  url: string;
+  fallbackUrl?: string;
+  posterUrl?: string;
+  caption?: string;
+}
+
 export interface Artwork {
   id: string;
   title: string;
@@ -17,6 +27,7 @@ export interface Artwork {
   imageUrl: string; // Base64 dataURL or uploaded URL
   videoUrl?: string; // Optional video URL (.mp4 or stream) for Live2D animations/rig showcases
   posterUrl?: string; // Optional video poster thumbnail
+  mediaItems?: ArtworkMediaItem[]; // Grouped character folder assets (images & videos)
   year?: string;
   medium?: string;
   description?: string;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { GalleryCategory } from '../types';
 import { CornerCrosshairs, StarSparkle } from './DecorativeElements';
-import { X, Calendar, Layers, Info, Trash2, Edit3, Check, RotateCcw, AlertCircle, Play } from 'lucide-react';
+import { X, Calendar, Layers, Info, Trash2, Edit3, Check, RotateCcw, AlertCircle, Play, Folder, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 
 const CATEGORIES: GalleryCategory[] = [
   'VTUBER MODELS',
@@ -25,11 +25,21 @@ export const LightboxModal: React.FC = () => {
   const [editDescription, setEditDescription] = useState('');
   const [imgSrc, setImgSrc] = useState('');
   const [vidSrc, setVidSrc] = useState('');
-  const isVideo = Boolean(
-    lightboxArtwork?.videoUrl ||
-    (typeof lightboxArtwork?.imageUrl === 'string' && lightboxArtwork.imageUrl.includes('.mp4'))
-  );
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
   const [imgError, setImgError] = useState(false);
+
+  const folderItems =
+    lightboxArtwork?.mediaItems && lightboxArtwork.mediaItems.length > 0
+      ? lightboxArtwork.mediaItems
+      : null;
+  const activeItem = folderItems ? folderItems[activeMediaIndex] || folderItems[0] : null;
+
+  const isVideo = activeItem
+    ? activeItem.type === 'video'
+    : Boolean(
+        lightboxArtwork?.videoUrl ||
+        (typeof lightboxArtwork?.imageUrl === 'string' && lightboxArtwork.imageUrl.includes('.mp4'))
+      );
 
   // Sync edit form fields whenever lightbox opens a piece
   useEffect(() => {
@@ -39,19 +49,42 @@ export const LightboxModal: React.FC = () => {
       setEditMedium(lightboxArtwork.medium || '');
       setEditYear(lightboxArtwork.year || '');
       setEditDescription(lightboxArtwork.description || '');
-      setImgSrc(lightboxArtwork.imageUrl);
-      setVidSrc(
-        lightboxArtwork.videoUrl ||
-        (typeof lightboxArtwork.imageUrl === 'string' && lightboxArtwork.imageUrl.includes('.mp4') ? lightboxArtwork.imageUrl : '')
-      );
+      setActiveMediaIndex(0);
       setImgError(false);
       setIsEditing(false);
     }
   }, [lightboxArtwork]);
 
+  // Sync active source whenever selected folder item or artwork changes
+  useEffect(() => {
+    if (!lightboxArtwork) return;
+    if (activeItem) {
+      if (activeItem.type === 'video') {
+        setVidSrc(activeItem.url);
+        setImgSrc(activeItem.posterUrl || lightboxArtwork.posterUrl || '');
+      } else {
+        setImgSrc(activeItem.url);
+        setVidSrc('');
+      }
+    } else {
+      setImgSrc(lightboxArtwork.imageUrl);
+      setVidSrc(
+        lightboxArtwork.videoUrl ||
+        (typeof lightboxArtwork.imageUrl === 'string' && lightboxArtwork.imageUrl.includes('.mp4') ? lightboxArtwork.imageUrl : '')
+      );
+    }
+    setImgError(false);
+  }, [lightboxArtwork, activeItem]);
+
   const handleVideoError = () => {
+    if (activeItem?.fallbackUrl && vidSrc !== activeItem.fallbackUrl) {
+      setVidSrc(activeItem.fallbackUrl);
+      return;
+    }
     if (vidSrc.startsWith('http') && !vidSrc.includes('/artworks/')) {
-      if (vidSrc.includes('1794353075701') || vidSrc.includes('anthropocraftstudio-22')) {
+      if (vidSrc.includes('1797211051715')) {
+        setVidSrc('/artworks/anthropocraftstudio-vtuber-character-folder-video.mp4');
+      } else if (vidSrc.includes('1794353075701') || vidSrc.includes('anthropocraftstudio-22')) {
         setVidSrc('/artworks/anthropocraftstudio-22-video.mp4');
       } else if (vidSrc.includes('1790896353227')) {
         setVidSrc('/artworks/anthropocraftstudio-vtuber-rig-showcase-3.mp4');
@@ -66,6 +99,26 @@ export const LightboxModal: React.FC = () => {
   };
 
   const handleImageError = () => {
+    if (activeItem?.fallbackUrl && imgSrc !== activeItem.fallbackUrl) {
+      setImgSrc(activeItem.fallbackUrl);
+      return;
+    }
+    if (imgSrc.includes('058472394cff9d429c59e769-anthropocraftstudio-2')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/058472394cff9d429c59e769-anthropocraftstudio-2.avif');
+      } else {
+        setImgError(true);
+      }
+      return;
+    }
+    if (imgSrc.includes('b9f921deb6a962e6da9fb1d5-anthropocraftstudio-1')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/b9f921deb6a962e6da9fb1d5-anthropocraftstudio-1.avif');
+      } else {
+        setImgError(true);
+      }
+      return;
+    }
     if (imgSrc.includes('49ae08e06690c510e0918cc5-anthropocraftstudio-26')) {
       if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
         setImgSrc('/artworks/49ae08e06690c510e0918cc5-anthropocraftstudio-26.avif');
@@ -87,10 +140,17 @@ export const LightboxModal: React.FC = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeLightbox();
+      if (folderItems && folderItems.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setActiveMediaIndex((prev) => (prev + 1) % folderItems.length);
+        } else if (e.key === 'ArrowLeft') {
+          setActiveMediaIndex((prev) => (prev - 1 + folderItems.length) % folderItems.length);
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [closeLightbox]);
+  }, [closeLightbox, folderItems]);
 
   if (!lightboxArtwork) return null;
 
@@ -137,11 +197,18 @@ export const LightboxModal: React.FC = () => {
             <span className="text-[#C5A059] text-[11px] uppercase tracking-wider font-mono hidden sm:inline">
               {lightboxArtwork.category}
             </span>
-            {isVideo && (
+            {folderItems ? (
               <span className="flex items-center gap-1 px-2 py-0.5 font-mono bg-[#C5A059]/20 border border-[#C5A059]/50 text-[#C5A059] text-[10px] font-bold">
-                <Play className="w-2.5 h-2.5 fill-[#C5A059]" />
-                <span>ANIMATED LIVE2D RIG</span>
+                <Folder className="w-2.5 h-2.5" />
+                <span>CHARACTER FOLDER ({activeMediaIndex + 1}/{folderItems.length})</span>
               </span>
+            ) : (
+              isVideo && (
+                <span className="flex items-center gap-1 px-2 py-0.5 font-mono bg-[#C5A059]/20 border border-[#C5A059]/50 text-[#C5A059] text-[10px] font-bold">
+                  <Play className="w-2.5 h-2.5 fill-[#C5A059]" />
+                  <span>ANIMATED LIVE2D RIG</span>
+                </span>
+              )
             )}
           </div>
 
@@ -185,28 +252,53 @@ export const LightboxModal: React.FC = () => {
         </div>
 
         {/* Main Artwork Viewport */}
-        <div className="relative flex-1 flex items-center justify-center p-4 bg-[#050505] overflow-auto max-h-[66vh]">
+        <div className="relative flex-1 flex items-center justify-center p-4 bg-[#050505] overflow-auto max-h-[58vh]">
+          {folderItems && folderItems.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setActiveMediaIndex((prev) => (prev - 1 + folderItems.length) % folderItems.length)}
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-9 h-9 border border-[#C5A059]/50 bg-[#050505]/85 text-[#C5A059] hover:bg-[#C5A059] hover:text-[#050505] transition-all cursor-pointer shadow-lg"
+                aria-label="Previous item in folder"
+                title="Previous file"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveMediaIndex((prev) => (prev + 1) % folderItems.length)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-9 h-9 border border-[#C5A059]/50 bg-[#050505]/85 text-[#C5A059] hover:bg-[#C5A059] hover:text-[#050505] transition-all cursor-pointer shadow-lg"
+                aria-label="Next item in folder"
+                title="Next file"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+
           {!imgError ? (
             isVideo && vidSrc ? (
-              <div className="relative flex flex-col items-center justify-center w-full max-h-[66vh]">
+              <div className="relative flex flex-col items-center justify-center w-full max-h-[54vh]">
                 <video
+                  key={vidSrc}
                   src={vidSrc}
-                  poster={lightboxArtwork.posterUrl || (!lightboxArtwork.imageUrl.includes('.mp4') ? lightboxArtwork.imageUrl : undefined)}
+                  poster={activeItem?.posterUrl || lightboxArtwork.posterUrl || (!lightboxArtwork.imageUrl.includes('.mp4') ? lightboxArtwork.imageUrl : undefined)}
                   controls
                   autoPlay
                   loop
                   playsInline
                   onError={handleVideoError}
-                  className="max-h-[62vh] max-w-full object-contain rounded-xs border border-white/10 shadow-2xl bg-black"
+                  className="max-h-[54vh] max-w-full object-contain rounded-xs border border-white/10 shadow-2xl bg-black"
                 />
               </div>
             ) : (
               <img
+                key={imgSrc}
                 src={imgSrc}
-                alt={lightboxArtwork.title}
+                alt={activeItem ? `${lightboxArtwork.title} - ${activeItem.label}` : lightboxArtwork.title}
                 referrerPolicy="no-referrer"
                 onError={handleImageError}
-                className="max-h-[62vh] max-w-full object-contain rounded-xs border border-white/10 shadow-2xl"
+                className="max-h-[54vh] max-w-full object-contain rounded-xs border border-white/10 shadow-2xl"
               />
             )
           ) : (
@@ -219,7 +311,7 @@ export const LightboxModal: React.FC = () => {
                 The image host returned HTTP 404 (Not Found) for this external link.
               </p>
               <div className="mt-3 p-2 bg-black/60 border border-white/5 font-mono text-[10px] text-zinc-400 break-all select-all">
-                {lightboxArtwork.imageUrl}
+                {activeItem?.url || lightboxArtwork.imageUrl}
               </div>
               {isOwnerMode && (
                 <p className="text-[11px] text-[#C5A059] mt-3">
@@ -229,6 +321,63 @@ export const LightboxModal: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Character Folder Contents Strip */}
+        {folderItems && folderItems.length > 1 && !isEditing && (
+          <div className="border-t border-white/10 bg-[#08080a] px-4 sm:px-6 py-3 shrink-0">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-[#C5A059] uppercase">
+                <Folder className="w-3.5 h-3.5" />
+                <span>CHARACTER FOLDER CONTENTS ({folderItems.length} FILES)</span>
+              </div>
+              {activeItem?.caption && (
+                <span className="text-[11px] text-zinc-400 truncate max-w-md hidden md:inline">
+                  {activeItem.caption}
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {folderItems.map((item, idx) => {
+                const isSelected = idx === activeMediaIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveMediaIndex(idx)}
+                    className={`flex items-center gap-2.5 p-2 border text-left transition-all cursor-pointer ${
+                      isSelected
+                        ? 'border-[#C5A059] bg-[#C5A059]/15 text-[#F5F5F5] shadow-[0_0_12px_rgba(197,160,89,0.2)]'
+                        : 'border-white/10 bg-[#0d0d10] text-zinc-400 hover:border-white/30 hover:text-zinc-200'
+                    }`}
+                  >
+                    <div className="relative h-11 w-14 shrink-0 overflow-hidden border border-white/10 bg-black">
+                      <img
+                        src={item.type === 'video' ? item.posterUrl || item.fallbackUrl || lightboxArtwork.posterUrl : item.fallbackUrl || item.url}
+                        alt={item.label}
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute bottom-0.5 right-0.5 bg-black/80 px-1 py-0.5 border border-white/10">
+                        {item.type === 'video' ? (
+                          <Play className="w-2.5 h-2.5 text-[#C5A059] fill-[#C5A059]" />
+                        ) : (
+                          <ImageIcon className="w-2.5 h-2.5 text-zinc-300" />
+                        )}
+                      </div>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[9px] font-mono tracking-wider text-[#C5A059] uppercase">
+                        {item.type === 'video' ? 'MP4 VIDEO' : 'TURNAROUND IMAGE'}
+                      </div>
+                      <div className="text-[11px] font-display font-bold tracking-wider uppercase truncate">
+                        {item.label}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Bottom Details / Edit Form */}
         {isEditing ? (
