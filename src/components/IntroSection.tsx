@@ -16,6 +16,7 @@ export const IntroSection: React.FC = () => {
       art.id !== 'art-vtuber-avatar-paragraph' &&
       art.id !== 'art-vtuber-architecture-21' &&
       art.id !== 'art-vtuber-zenifox-folder' &&
+      art.id !== 'art-vtuber-live2d-video-rig-4' &&
       art.id !== 'art-anthro-owl-expressions-26' &&
       !art.imageUrl.includes('your-paragraph-text') &&
       !art.imageUrl.includes('anthropocraftstudio-21') &&

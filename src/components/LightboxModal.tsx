@@ -82,7 +82,9 @@ export const LightboxModal: React.FC = () => {
       return;
     }
     if (vidSrc.startsWith('http') && !vidSrc.includes('/artworks/')) {
-      if (vidSrc.includes('1797211051715')) {
+      if (vidSrc.includes('1797570333085')) {
+        setVidSrc('/artworks/anthropocraftstudio-vtuber-rig-showcase-4.mp4');
+      } else if (vidSrc.includes('1797211051715')) {
         setVidSrc('/artworks/anthropocraftstudio-vtuber-character-folder-video.mp4');
       } else if (vidSrc.includes('1794353075701') || vidSrc.includes('anthropocraftstudio-22')) {
         setVidSrc('/artworks/anthropocraftstudio-22-video.mp4');

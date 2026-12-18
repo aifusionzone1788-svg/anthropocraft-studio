@@ -1,6 +1,6 @@
 {
-  "version": "anthrocraft_v_zenifox_vtuber_folder_2026",
-  "updatedAt": "2026-12-14T01:20:00.000Z",
+  "version": "anthrocraft_v_vtuber_witch_rig_2026",
+  "updatedAt": "2026-12-18T05:07:00.000Z",
   "rateTiers": [
     {
       "id": "vtuber-model",
@@ -254,6 +254,20 @@
       "description": "Complete character production folder for Zenifox — a violet nine-tailed kitsune VTuber featuring clay sculpt turnaround, fully textured 3-view sheet, and animated showcase reel.",
       "aspectRatio": "wide",
       "createdAt": 1788646700000,
+      "isUserUploaded": true
+    },
+    {
+      "id": "art-vtuber-live2d-video-rig-4",
+      "title": "ARCANE FLORAL WITCH // VTUBER RIG SHOWCASE",
+      "category": "VTUBER MODELS",
+      "imageUrl": "/artworks/anthropocraftstudio-vtuber-rig-showcase-4-poster.jpg",
+      "videoUrl": "https://www.image2url.com/r2/default/videos/1797570333085-95022811-6686-417b-9e1f-bca48d1b0ec4.mp4",
+      "posterUrl": "/artworks/anthropocraftstudio-vtuber-rig-showcase-4-poster.jpg",
+      "year": "2026",
+      "medium": "Live2D Sorceress Model Rig & Toggle Showcase",
+      "description": "Animated arcane witch VTuber showcase highlighting a deep violet floral-trimmed witch hat, grimoire toggle prop, flowing ash-silver hair physics, and expressive facial tracking.",
+      "aspectRatio": "wide",
+      "createdAt": 1788646800000,
       "isUserUploaded": true
     },
     {
