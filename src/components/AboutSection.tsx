@@ -17,10 +17,12 @@ export const AboutSection: React.FC = () => {
       art.id !== 'art-vtuber-architecture-21' &&
       art.id !== 'art-vtuber-zenifox-folder' &&
       art.id !== 'art-vtuber-live2d-video-rig-4' &&
+      art.id !== 'art-anthro-refsheet-pepper' &&
       art.id !== 'art-anthro-owl-expressions-26' &&
       !art.imageUrl.includes('your-paragraph-text') &&
       !art.imageUrl.includes('anthropocraftstudio-21') &&
       !art.imageUrl.includes('058472394cff9d429c59e769') &&
+      !art.imageUrl.includes('b2728623affa4b298dd0bf17') &&
       !art.imageUrl.includes('49ae08e06690c510e0918cc5')
   );
   const aboutArt = eligibleArt[1] || eligibleArt[0] || artworks[0];

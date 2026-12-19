@@ -60,6 +60,14 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
   };
 
   const handleImageError = () => {
+    if (imgSrc.includes('b2728623affa4b298dd0bf17-anthropocraftstudio-4')) {
+      if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
+        setImgSrc('/artworks/b2728623affa4b298dd0bf17-anthropocraftstudio-4.avif');
+      } else {
+        setHasError(true);
+      }
+      return;
+    }
     if (imgSrc.includes('058472394cff9d429c59e769-anthropocraftstudio-2')) {
       if (imgSrc.startsWith('http') && !imgSrc.includes('/artworks/')) {
         setImgSrc('/artworks/058472394cff9d429c59e769-anthropocraftstudio-2.avif');

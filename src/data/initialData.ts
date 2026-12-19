@@ -1,6 +1,6 @@
 import { Milestone, RateTier, StudioConfig, Artwork } from '../types';
 
-export const INITIAL_DATA_VERSION = "anthrocraft_v_vtuber_witch_rig_2026";
+export const INITIAL_DATA_VERSION = "anthrocraft_v_refsheet_pepper_2026";
 
 export const INITIAL_CONTACTS: StudioConfig['socials'] = {
   "discord": "anthropocraft_studio",
@@ -289,6 +289,18 @@ export const INITIAL_ARTWORKS: Artwork[] = [
     description: "Bespoke custom anthropomorphic artwork showcasing striking anatomical poise, intricate costume elements, and luminous atmosphere tailored to creative client vision.",
     aspectRatio: "tall",
     createdAt: 1788643800000,
+    isUserUploaded: true,
+  },
+  {
+    id: "art-anthro-refsheet-pepper",
+    title: "PEPPER // SKUNK-DRAGON HYBRID REF SHEET",
+    category: "REFERENCE SHEETS",
+    imageUrl: "https://user79167.na.imgto.link/public/20261219/b2728623affa4b298dd0bf17-anthropocraftstudio-4.avif",
+    year: "2026",
+    medium: "Full Character Reference Sheet & Anatomy Callouts / 300 DPI",
+    description: "Complete reference sheet for Pepper (♀), a midnight-navy and cream skunk-dragon hybrid who smells like lilacs. Includes front and wingless back views, striped dragon wings, smiling headshot, crystal-charmed horns, sky-blue paw pads, star-accented plush tail breakdown, and vertical star-shaped color palette swatches.",
+    aspectRatio: "wide",
+    createdAt: 1788646900000,
     isUserUploaded: true,
   },
   {
